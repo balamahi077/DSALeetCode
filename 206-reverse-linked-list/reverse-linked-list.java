@@ -13,21 +13,20 @@ class Solution {
         if(head == null)
             return head;
         Stack<Integer> stack = new Stack<>();
-
-        while(head != null)
+        ListNode temp = head;
+        while(temp != null)
         {
-            stack.push(head.val);
-            head = head.next;
-        }
-        ListNode reversedList = new ListNode();
-
-        ListNode temp = reversedList;
-        while(!stack.isEmpty())
-        {
-            temp.next = new ListNode(stack.pop());
+            stack.push(temp.val);
             temp = temp.next;
         }
 
-        return reversedList.next;
+        temp = head;
+        while(temp != null)
+        {
+            temp.val = stack.pop();
+            temp = temp.next;
+        }
+
+        return head;
     }
 }
